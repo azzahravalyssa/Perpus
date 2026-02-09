@@ -1,0 +1,261 @@
+﻿<%@ Master Language="VB" CodeFile="MasterPage.master.vb" Inherits="MasterPage" %>
+
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head id="head1" runat="server">
+    <title>Perpustakaan</title>
+    <meta charset="utf-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+    <meta name="description" content="" />
+    <meta name="author" content="" />
+    <meta http-equiv='cache-control' content='no-cache' />
+    <meta http-equiv='expires' content='0' />
+    <meta http-equiv='pragma' content='no-cache' />
+
+   <!-- Bootstrap CSS -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome untuk ikon -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet">
+    <!-- Custom CSS -->
+    <link href="css/styles.css" rel="stylesheet" />
+    <!-- Favicon -->
+    <link rel="icon" type="image/x-icon" href="img/logokim.ico" />
+    <!-- Date Picker -->
+    <link rel="stylesheet" href="css/timepicker.css" type="text/css" />
+    <!-- DataTables CSS -->
+    <link href="css/dataTables.bootstrap4.min.css" rel="stylesheet" />
+    <link href="css/responsive.bootstrap4.min.css" rel="stylesheet" />
+    <link href="css/fixedHeader.bootstrap4.min.css" rel="stylesheet" />
+
+    <asp:ContentPlaceHolder ID="head" runat="server">
+    </asp:ContentPlaceHolder>
+
+    <style>
+        .navbar {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+            padding: 12px 0;
+            background: linear-gradient(to right, #3498db, #2c3e50);
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            font-size: 1.6rem;
+            color: white;
+            padding-left: 15px;
+        }
+
+            .navbar-brand:hover {
+                color: #f8f9fa;
+            }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.9) !important;
+            font-weight: 500;
+            margin: 0 10px;
+            position: relative;
+            padding: 5px 0;
+            transition: all 0.3s ease;
+        }
+
+            .nav-link:hover {
+                color: white !important;
+            }
+
+            .nav-link::after {
+                content: "";
+                position: absolute;
+                width: 0;
+                height: 2px;
+                bottom: 0;
+                left: 0;
+                background-color: white;
+                transition: width 0.3s ease;
+            }
+
+            .nav-link:hover::after {
+                width: 100%;
+            }
+
+        .dropdown-menu {
+            border-radius: 8px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            border: none;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .dropdown-item {
+            padding: 8px 20px;
+            transition: all 0.2s ease;
+        }
+
+            .dropdown-item:hover {
+                background-color: #f1f8ff;
+                padding-left: 25px;
+            }
+
+        .navbar-toggler {
+            border: none;
+            padding: 10px;
+            margin-right: 15px;
+            background-color: rgba(255, 255, 255, 0.1);
+        }
+
+            .navbar-toggler:focus {
+                box-shadow: none;
+                outline: none;
+            }
+
+        .navbar-toggler-icon {
+            background-image: url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 30 30'%3e%3cpath stroke='rgba%28255, 255, 255, 1%29' stroke-linecap='round' stroke-miterlimit='10' stroke-width='2' d='M4 7h22M4 15h22M4 23h22'/%3e%3c/svg%3e");
+        }
+
+        .library-logo {
+            margin-right: 5px;
+            font-size: 1.5rem;
+        }
+    </style>
+
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+    <main class="flex-fill">
+
+        <!-- NAVBAR -->
+        <nav class="navbar navbar-expand-lg">
+            <div class="container-fluid">
+                <a class="navbar-brand" href="hello.aspx">
+                    <i class="fas fa-book-open library-logo"></i>Perpustakaan
+                </a>
+                <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarScroll" aria-controls="navbarScroll" aria-expanded="false" aria-label="Toggle navigation">
+                    <span class="navbar-toggler-icon"></span>
+                </button>
+                <div class="collapse navbar-collapse" id="navbarScroll">
+                    <ul class="navbar-nav ms-auto my-2 my-lg-0 navbar-nav-scroll">
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-user-circle me-1"></i>User
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="login2.aspx"><i class="fas fa-sign-in-alt me-2"></i>Login</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item" href="hello.aspx"><i class="fas fa-sign-out-alt me-2"></i>Logout</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-database me-1"></i>Master
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="MasterPetugas.aspx"><i class="fas fa-user-tie me-2"></i>Master Petugas</a></li>
+                                <li><a class="dropdown-item" href="MasterAnggota.aspx"><i class="fas fa-users me-2"></i>Master Anggota</a></li>
+                                <li><a class="dropdown-item" href="MasterBuku.aspx"><i class="fas fa-book me-2"></i>Master Buku</a></li>
+                            </ul>
+                        </li>
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                <i class="fas fa-exchange-alt me-1"></i>Transaksi
+                            <span class="position-relative">
+                                <span class="badge bg-danger rounded-pill notification-badge">2</span>
+                            </span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="Peminjaman.aspx"><i class="fas fa-arrow-circle-down me-2"></i>Peminjaman</a></li>
+                                <li><a class="dropdown-item" href="Pengembalian.aspx"><i class="fas fa-arrow-circle-up me-2"></i>Pengembalian</a></li>
+                            </ul>  
+
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </nav>
+
+        <asp:ContentPlaceHolder ID="body" runat="server">
+        </asp:ContentPlaceHolder>
+
+    </main>
+
+    <footer class="footer mt-auto py-3 bg-light text-center">
+        <div class="container">
+            <span class="text-muted">&copy; IT-KIM 2025
+            </span>
+        </div>
+    </footer>
+
+
+
+    <!-- Bottom Navbar -->
+    <nav class="navbar navbar-expand bg-white d-lg-none d-xl-none border-top fixed-bottom">
+        <div class="container-fluid">
+            <ul class="navbar-nav nav-justified w-100">
+                <li class="nav-item">
+                    <a href="hello.aspx" class="nav-link text-primary"><i data-feather="home"></i><span class="small d-block text-xs">Home</span></a>
+                </li>
+                <li class="nav-item">
+                    <a href="#" class="nav-link text-primary" id="sidebarToggle2"><i data-feather="menu"></i><span class="small d-block text-xs">Menu</span></a>
+                </li>
+                <li class="nav-item">
+                    <a href="editpsw.aspx" class="nav-link text-primary"><i data-feather="settings"></i><span class="small d-block text-xs">Setting</span></a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+
+    <!-- JavaScript Libraries -->
+    <!-- Bootstrap Bundle dengan Popper -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.2/js/bootstrap.bundle.min.js"></script>
+    <!-- jQuery -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <!-- jQuery UI -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jqueryui/1.12.1/jquery-ui.min.js"></script>
+    <!-- Feather Icons -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/feather-icons/4.29.0/feather.min.js"></script>
+    <!-- Time Picker -->
+    <script type="text/javascript" src="js/timepicker.js"></script>
+    <!-- DataTables -->
+    <script type="text/javascript" src="js/jquery.dataTables.min.js"></script>
+    <script type="text/javascript" src="js/dataTables.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="js/dataTables.responsive.min.js"></script>
+    <script type="text/javascript" src="js/responsive.bootstrap4.min.js"></script>
+    <script type="text/javascript" src="js/dataTables.fixedHeader.min.js"></script>
+    <!-- Custom Scripts -->
+    <script type="text/javascript" src="js/scripts.js"></script>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            // Initialize feather icons
+            if (typeof feather !== 'undefined') {
+                feather.replace();
+            }
+
+            // Initialize DataTables
+            if (typeof $.fn.DataTable !== 'undefined') {
+                $('.report').DataTable({
+                    'lengthChange': true,
+                    'lengthMenu': [[-1, 10, 25, 50], ['All', 10, 25, 50]],
+                    fixedHeader: { headerOffset: 51 }
+                });
+            }
+        });
+    </script>
+
+    <asp:ContentPlaceHolder ID="modal_script" runat="server">
+    </asp:ContentPlaceHolder>
+
+</body>
+</html>
